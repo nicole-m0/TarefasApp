@@ -1,0 +1,30 @@
+:root {
+    --cor-principal: #7c3aed;   /* roxo */
+    --cor-secundaria: #2563eb;  /* azul */
+    --cor-fundo: #0f172a;       /* fundo escuro */
+    --cor-card: #1e293b;        /* caixas */
+    --cor-texto: #f1f5f9;       /* texto principal */
+    --cor-texto-suave: #94a3b8; /* texto secundário */
+    --cor-sucesso: #22c55e;     /* concluído */
+    --cor-erro: #ef4444;        /* remover */
+}
+
+body {
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+}
+
+
+.container {
+    max-width: 400px;
+    margin: 50px auto;
+    background-color: var(--cor-card);
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.data {
+    font-size: 12px;
+    color: var(--cor-texto-suave);
+    margin-bottom: 10px;
+}
