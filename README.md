@@ -1,6 +1,6 @@
  ## 🗓️ To Do + Pomodoro
  * Lista de tarefas para aplicação da técnica Pomodoro
- * Aplicação do CRUD
+ * CRUD
  * organização de dados
  * interface dinâmica
  * persistência
