@@ -15,5 +15,5 @@
   ## Ferramentas 🛠️
 
   <div align="left"><br>
-  <img src="https://skillicons.dev/icons?i=js,html,css,git,github&theme=dark" />
+  <img src="https://skillicons.dev/icons?i=js,html,css,git,github,json&theme=dark" />
 </div>
