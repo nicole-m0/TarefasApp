@@ -28,3 +28,45 @@ body {
     color: var(--cor-texto-suave);
     margin-bottom: 10px;
 }
+
+.container #ncp {
+    display: flex;
+    flex-direction: column;
+}
+
+.container #nconcluida, #npendente {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 8px;
+}
+
+input #horario{
+    border-radius: 5px;
+    height: 15px;
+}
+
+input #tarefa{
+    border-radius: 5px;
+    height: 15px;
+}
+
+button {
+    background-color: var(--cor-principal);
+    color: white;
+    border-radius: 5px;
+    height: 25px;
+}
+button:hover {
+    opacity: 0.8;
+}
+
+.remover {
+    background-color: var(--cor-erro);
+}
+
+.concluida {
+    text-decoration: line-through;
+    color: var(--cor-texto-suave);
+}
+
