@@ -28,7 +28,7 @@ let pomodoroPlaner = {
             return
         }
 
-        // para salvar o texto digitado:
+        // salvar texto:
         this.tarefas.push({
             texto: texto,
             horario: horario.value,
