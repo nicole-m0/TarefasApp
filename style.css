@@ -1,3 +1,9 @@
+mudar paleta de cores
+:root {
+    --cor-pincipal: #56ef9f;
+    --cor-secundária: #0c4e8c;
+    -- cor-fundo: #122960;
+
 :root {
     --cor-principal: #7c3aed;   /* roxo */
     --cor-secundaria: #2563eb;  /* azul */
