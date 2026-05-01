@@ -4,31 +4,34 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
-    <title>Document</title>
+    <title>TO-DO</title>
 </head>
 <body>
-    <h1>Lista de Tarefas do Dia</h1>
-
-    <div class="container">
-        <p id="dataAtual" class="data"></p>
-        <div id="ncp">
-            <div id="nconcluida">
-                <h3>Concluídas</h3> <p id="concluidatf">0</p>
-            </div>
-            <div id="npendente">
-                <p>Pendentes</p> <p id="pendentetf">0</p>
-            </div>
+    <div id="tasks-container">
+        <div id="tasks-header">
+            <h2>Salve a sua próxima tarefa:</h2>
+            <form action="" id="add-task-form">
+                <input type="text" id="task-title" placeholder="O que você vai fazer?">
+                <button id="add-btn" type="submit">
+                    <ion-icon name="add-outline"></ion-icon>
+                </button>
+            </form>
         </div>
 
-        <div class="input-group">
-        <input type="text" id="tarefa">
-        <input type="time" id="horario">
-        <button id="adicionar">Adicionar</button>
+        <div id="tasks-list-contaier">
+            <ul id="task-list">
+                <li class="task-box">
+                    <span class="task-title"></span>
+                    <ion-icon class="done-btn" name="checkmark-outline"></ion-icon>
+                    <ion-icon class="edit-btn" name="brush-outline"></ion-icon>
+                    <ion-icon class="remove-btn" name="trash-outline"></ion-icon>
+                </li>
+            </ul>
+        </div>
     </div>
 
-        <ul id="listaTarefas"></ul>
-    </div>
-
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
