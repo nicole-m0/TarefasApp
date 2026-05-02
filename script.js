@@ -48,6 +48,11 @@ function editTask(task){
     const taskItem = task.parentNode;
     const title = taskItem.querySelector(".task-title");
 
+    if(taskItem.classList.contains("done")){
+        alert("Somente as tarefas não concluídas podem ser editadas");
+        return;
+    }
+
     let novoTexto = prompt("Editar tarefa: ", title.textContent);
 
     if(novoTexto){
