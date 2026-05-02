@@ -35,7 +35,7 @@ body {
     box-sizing: border-box;
     border: 1px solid var(--verde-destaque);
     background-color: #e6feff;
-    color: #37f4b5;
+    color: #014751;
     padding: 15px;
     font-size: 18px;
     width: 100%;
@@ -49,7 +49,7 @@ body {
     outline: none;
 }
 
-#add-btn {
+#addbtn {
     position: absolute;
     background: #e6feff;
     border: 1px solid var(--verde-destaque);
@@ -62,7 +62,7 @@ body {
     padding-top: 3px;
 }
 
-#add-btn:hover{
+#addbtn:hover{
     background-color: #37f4b5;
     color: #021f21;
 }
