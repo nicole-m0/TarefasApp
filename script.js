@@ -1,76 +1,25 @@
-// função que adiciona a tarefa
-function addtask(){
-    // titulo da tarefa
-    const tasktitle = document.querySelector('#task-title').value;
-    if(tasktitle){
-        // clona template
-        const template = document.querySelector(".template");
-        const newtask = template.cloneNode(true);
+const url = "https://jsonplaceholder.typicode.com/todos";
+const loadingElement = document.querySelector('#loading');
+const tasksListContainer = document.querySelector('#tasks-list-contaier')
 
-        // adicionar titulo
-        newtask.querySelector(".task-title").textContent = tasktitle;
+const urlSearchParams = new URLSearchParams(window.location.search);
+const ToDoId = urlSearchParams.get("id");
 
-        // remover as classes desnecessárias
-        newtask.classList.remove("template");
-        newtask.classList.remove("hide");
 
-        // adidiona tarefa na lista
-        const list = document.querySelector("#task-list");
-        list.appendChild(newtask);
+async function getAllToDo() {
+    if(!tasksListContainer) return;
 
-        // adicionar evento de remover tarefa
-        const removeBtn = newtask.querySelector(".remove-btn").addEventListener("click", function(){
-            removeTask(this);
-        });
+    const response = await fetch(url);
+    const data = await response.json();
+    console.log(data);
 
-        // adicionar evento de editar tarefa
-        const editBtn = newtask.querySelector(".edit-btn").addEventListener("click", function(){
-            editTask(this);
-        })
+    loadingElement.classList.add('hide');
 
-        // adicionar evento de completar tarefa
-        const doneBtn = newtask.querySelector(".done-btn").addEventListener("click", function(){
-            completeTask(this);
-        });
-
-        // limpar texto
-        document.querySelector('#task-title').value = "";
-    }
+    data.map(async (toDo) => {
+        const responseUser = await fetch (`https://jsonplaceholder.typicode.com/todos/${toDo.userId}`);
+        const userData = await responseUser.json();
+        console.log(userData);
+    })
 }
 
-// função de remover tarefa
-function removeTask(task){
-    task.parentNode.remove(true);
-}
-
-// função de editar tarefa
-function editTask(task){
-    const taskItem = task.parentNode;
-    const title = taskItem.querySelector(".task-title");
-
-    if(taskItem.classList.contains("done")){
-        alert("Somente as tarefas não concluídas podem ser editadas");
-        return;
-    }
-
-    let novoTexto = prompt("Editar tarefa: ", title.textContent);
-
-    if(novoTexto){
-        title.textContent = novoTexto;
-    }
-}
-
-// função de completar tarefa
-function completeTask(task){
-    const taskToComplete = task.parentNode;
-    taskToComplete.classList.toggle("done");
-}
-
-// eventto de adicionar a tarefa
-const addbtn = document.querySelector("#addbtn");
-
-addbtn.addEventListener("click", function(e){
-    e.preventDefault();
-
-    addtask();
-})
+getAllToDo();
