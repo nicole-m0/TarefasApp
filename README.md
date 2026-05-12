@@ -6,6 +6,14 @@ O projeto permite criar, editar, concluir e remover tarefas de forma dinâmica, 
 
 ---
 
+## 🛠️ Tecnologias utilizadas
+
+<div align="left">
+  <img src="https://skillicons.dev/icons?i=js,html,css,vscode,git,github&theme=dark" height="45"/>
+</div>
+
+---
+
 ## 🚀 Funcionalidades
 
 ### ✅ Gerenciamento de tarefas
@@ -35,14 +43,6 @@ O projeto permite criar, editar, concluir e remover tarefas de forma dinâmica, 
 ### 💾 Persistência *(em desenvolvimento)*
 - Armazenamento local das tarefas
 - Salvamento automático no navegador com LocalStorage
-
----
-
-## 🛠️ Tecnologias utilizadas
-
-<div align="left">
-  <img src="https://skillicons.dev/icons?i=js,html,css,vscode,git,github&theme=dark" height="45"/>
-</div>
 
 ---
 
