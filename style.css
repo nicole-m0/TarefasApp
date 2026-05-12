@@ -15,6 +15,35 @@ body {
     padding-top: 30px;
 }
 
+#contador {
+    display: flex;
+    gap: 50px;
+    font-size: 15px;
+    text-align: center;
+    justify-content: center;
+    background-color: #37f4b5;
+}
+
+.contador-container {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+}
+
+#concluida-green {
+    color: #021f21;
+}
+#concluidas {
+    color:  #021f21;
+}
+
+#pendente-red{
+    color: #de062d;
+}
+#pendentes{
+    color: #de062d;
+}
+
 #tasks-container {
     max-width: 490px;
     margin-left: auto;

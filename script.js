@@ -52,9 +52,49 @@ addBtn.addEventListener("click", function (e) {
         e.preventDefault();
 
         const inputValue = input.value;
-        if(input === "") return;
+        if(inputValue === "") return;
         createTask(inputValue);
         input.value = "";
+    });
+
+
+
+function completeTask() {
+    ul.addEventListener('click', e => {
+    if(e.target.classList.contains("done-btn")){
+        const task = e.target.closest(".task-box");
+        task.classList.toggle("done");
+    }
+});
+}
+completeTask();
+
+function editTask(task) {
+    ul.addEventListener('click', e => {
+        if(e.target.classList.contains("edit-btn")){
+            const taskIten = e.target.closest(".task-box");
+            const title = taskIten.querySelector(".task-title");
+
+            let novaTask = prompt("Editar tarefa: ", title.textContent);
+            if(novaTask && novaTask.trim() != ""){
+                title.textContent = novaTask;
+            }
+        }
+    });
+}
+editTask();
+
+function removeTask(params) {
+    ul.addEventListener('click', e => {
+        if(e.target.classList.contains("remove-btn")){
+            const confirmed = confirm("Deseja excluir essa tarefa?");
+            const task = e.target.closest(".task-box");
+            if(confirmed){
+                task.remove();
+            }
+        }
     })
+}
+removeTask();
 
 getAllToDo();
