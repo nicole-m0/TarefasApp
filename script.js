@@ -4,20 +4,27 @@ const tasksListContainer = document.querySelector('#tasks-list-contaier')
 
 const urlSearchParams = new URLSearchParams(window.location.search);
 const ToDoId = urlSearchParams.get("id");
-
+let tasks = [];
 
 async function getAllToDo() {
     if(!tasksListContainer) return;
 
-    const response = await fetch(url);
-    const data = await response.json();
-    // console.log(data);
+    let firstTasks = [];
+
+    try {
+        const response = await fetch(url);
+        const data = await response.json();
+        firstTasks = data.slice(0, 10);
+    } catch (error) {
+        console.log(error);
+    }
 
     loadingElement.classList.add('hide');
+
     const ul = document.querySelector("#task-list");
 
-    data.map(async (toDo) => {
-        const responseUser = await fetch (`https://jsonplaceholder.typicode.com/todos/${toDo.userId}`);
+    firstTasks.forEach(async (toDo) => {
+        const responseUser = await fetch (`https://jsonplaceholder.typicode.com/users/${toDo.userId}`);
         const userData = await responseUser.json();
         console.log(userData);
 
@@ -37,11 +44,11 @@ const addBtn = document.querySelector('#addbtn');
 const input = document.querySelector('#task-title');
 const ul = document.querySelector('#task-list');
 
-function createTask(taskText) {
+function renderTask(task) {
     const template = document.querySelector(".template");
     const newTask = template.cloneNode(true);
 
-    newTask.querySelector('.task-title').textContent = taskText;
+    newTask.querySelector('.task-title').textContent = task.title;
 
     newTask.classList.remove('template');
     newTask.classList.remove('hide');
@@ -53,25 +60,66 @@ addBtn.addEventListener("click", function (e) {
 
         const inputValue = input.value;
         if(inputValue === "") return;
-        createTask(inputValue);
+        renderTask(inputValue);
         input.value = "";
     });
 
+function createTask(taskText) {
+    const task = {
+        title: taskText,
+        done: false
+    }
 
+    tasks.push(task);
+    saveTasks();
+    renderTask(task);
+}
 
-function completeTask() {
+function loadTasks(params) {
+    const tasksStorage = localStorage.getItem("tasks");
+
+    if(tasksStorage){
+        tasks = JSON.parse(tasksStorage);
+
+        tasks.forEach(task => {
+            renderTask(task);
+        });
+    }
+}
+
+const contadorConcluidas = document.querySelector('#concluidas');
+const contadorPendentes = document.querySelector('#pendentes');
+let contadorC = 0;
+
+async function completeTask() {
+    const response = await fetch(url);
+    const data = await response.json();
+    let contadorP = 10;
+    console.log("contadorP");
+    console.log(contadorP);
+
     ul.addEventListener('click', e => {
     if(e.target.classList.contains("done-btn")){
         const task = e.target.closest(".task-box");
-        task.classList.toggle("done");
-    }
-});
-}
-completeTask();
+        const isDone = task.classList.toggle("done");
 
-function editTask(task) {
-    ul.addEventListener('click', e => {
-        if(e.target.classList.contains("edit-btn")){
+        if(isDone){
+            contadorC += 1;
+        }else{
+            contadorC -= 1;
+        }
+
+        if(!isDone){
+            contadorP += 1;
+        }else{
+            contadorP -= 1;
+        }
+
+        contadorConcluidas.textContent = contadorC;
+        contadorPendentes.textContent = contadorP;
+
+        }
+    if(e.target.classList.contains("edit-btn")){
             const taskIten = e.target.closest(".task-box");
             const title = taskIten.querySelector(".task-title");
 
@@ -80,21 +128,22 @@ function editTask(task) {
                 title.textContent = novaTask;
             }
         }
-    });
-}
-editTask();
-
-function removeTask(params) {
-    ul.addEventListener('click', e => {
-        if(e.target.classList.contains("remove-btn")){
+    if(e.target.classList.contains("remove-btn")){
             const confirmed = confirm("Deseja excluir essa tarefa?");
             const task = e.target.closest(".task-box");
             if(confirmed){
+                if(task.classList.contains("done")){
+                    contadorC -= 1;
+                } else {
+                    contadorP -= 1;
+                }
+
+                contadorConcluidas.textContent = contadorC;
+                contadorPendentes.textContent = contadorP;
                 task.remove();
             }
         }
-    })
+});
 }
-removeTask();
-
+completeTask();
 getAllToDo();
