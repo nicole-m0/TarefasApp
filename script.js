@@ -60,7 +60,7 @@ addBtn.addEventListener("click", function (e) {
 
         const inputValue = input.value;
         if(inputValue === "") return;
-        renderTask(inputValue);
+        createTask(inputValue);
         input.value = "";
     });
 
@@ -73,6 +73,10 @@ function createTask(taskText) {
     tasks.push(task);
     saveTasks();
     renderTask(task);
+}
+
+function saveTasks() {
+    localStorage.setItem("tasks", JSON.stringify(tasks));
 }
 
 function loadTasks(params) {
@@ -146,4 +150,5 @@ async function completeTask() {
 });
 }
 completeTask();
+loadTasks();
 getAllToDo();
